@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}NexKrraft Tools - 100% Free Online Tools{% endblock %}</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="{% url 'home' %}" class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-n"></i></span>
+      <span class="brand-text">
+        <span class="brand-name">NexKrraft <span class="accent">Tools</span></span>
+        <span class="brand-tag">100% Free Online Tools</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="{% url 'home' %}" class="nav-link active">Home</a>
+      <div class="nav-item-dropdown">
+        <a href="#" class="nav-link">All Tools <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown-panel">
+          <a href="#"><i class="fa-solid fa-w"></i> Word Counter</a>
+          <a href="#"><i class="fa-solid fa-font"></i> Character Counter</a>
+          <a href="#"><i class="fa-solid fa-text-height"></i> Case Converter</a>
+          <a href="#"><i class="fa-solid fa-image"></i> Image to Text</a>
+        </div>
+      </div>
+      <div class="nav-item-dropdown">
+        <a href="#" class="nav-link">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown-panel">
+          <a href="#"><i class="fa-solid fa-sliders"></i> Text Tools</a>
+          <a href="#"><i class="fa-solid fa-image"></i> Image Tools</a>
+          <a href="#"><i class="fa-solid fa-file-pdf"></i> PDF Tools</a>
+          <a href="#"><i class="fa-solid fa-code"></i> Developer Tools</a>
+        </div>
+      </div>
+      <a href="#" class="nav-link">Blog</a>
+      <a href="#" class="nav-link">About</a>
+      <a href="#" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fa-regular fa-moon"></i>
+      </button>
+      <button class="icon-btn" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <a href="#" class="btn btn-primary btn-favorites">
+        <i class="fa-solid fa-star"></i> Favorites
+      </a>
+      <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="{% url 'home' %}" class="nav-link active">Home</a>
+    <a href="#" class="nav-link">All Tools</a>
+    <a href="#" class="nav-link">Categories</a>
+    <a href="#" class="nav-link">Blog</a>
+    <a href="#" class="nav-link">About</a>
+    <a href="#" class="nav-link">Contact</a>
+    <a href="#" class="btn btn-primary btn-favorites"><i class="fa-solid fa-star"></i> Favorites</a>
+  </div>
+</header>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="{% url 'home' %}" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-n"></i></span>
+        <span class="brand-name light">NexKrraft Tools</span>
+      </a>
+      <p>100% free online tools to make your work easier, faster and smarter.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="#">All Tools</a>
+      <a href="#">Categories</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="#">Word Counter</a>
+      <a href="#">Image to Text</a>
+      <a href="#">PDF to JPG</a>
+      <a href="#">Case Converter</a>
+      <a href="#">Text to Speech</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="#">Text Tools</a>
+      <a href="#">Image Tools</a>
+      <a href="#">PDF Tools</a>
+      <a href="#">Developer Tools</a>
+      <a href="#">Unit Converter</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">About Us</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; {% now "Y" %} NexKrraft Tools. All Rights Reserved.</p>
+      <p>Made with <i class="fa-solid fa-heart"></i> by NexKrraft Labs</p>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'js/base.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
